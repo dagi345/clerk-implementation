@@ -1,0 +1,24 @@
+import { UserButton, SignedIn, SignedOut } from "@clerk/nextjs";
+import Link from "next/link";
+
+export default function Home() {
+  return (
+    <main className="flex flex-col items-center justify-center h-screen gap-4">
+      <h1 className="text-3xl font-bold">Welcome to the app</h1>
+
+      <SignedIn>
+        <p>You’re signed in!</p>
+        <UserButton />
+      </SignedIn>
+
+      <SignedOut>
+        <Link href="/sign-in" className="text-blue-600 underline">
+          Sign In
+        </Link>
+        <Link href="/sign-up" className="text-blue-600 underline">
+          Sign Up
+        </Link>
+      </SignedOut>
+    </main>
+  );
+}
